@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { block, extrude, place, randomFrom, softEllipsoid } from './sculpt.js';
+import { createChimneySmoke } from './smoke.js';
 
 export const HOUSE_X = .89;
 export const HOUSE_Z = -.81;
@@ -171,10 +172,11 @@ function makeChimney(house, palette) {
   block(house, wall, [.37, .78, .337], [x, 2.493, z], .037);
   block(house, trimShade, [.39, .064, .35], [x, 2.807, z], .016);
   block(house, trim, [.46, .138, .411], [x, 2.881, z], .04);
-  block(house, clay('#624f3b'), [.244, .035, .197], [x, 2.952, z], .024);
+  const opening = block(house, clay('#624f3b'), [.244, .035, .197], [x, 2.952, z], .024);
   for (const [offsetX, offsetY, length] of [[-.069, 2.56, .14], [.077, 2.70, .121], [.092, 2.411, .071]]) {
     block(house, trimShade, [length, .014, .014], [x + offsetX, offsetY, z + .168], .006);
   }
+  return createChimneySmoke(opening);
 }
 
 function makeWindowBox(house, clay) {
@@ -222,7 +224,7 @@ export function createHouse(parent, clay) {
   makeWindow(house, palette, .555, .95, DEPTH / 2, 0, false);
   makeWindow(house, palette, WIDTH / 2, 1.023, .24, Math.PI / 2, true);
   makeWindowBox(house, clay);
-  makeChimney(house, palette);
+  const updateSmoke = makeChimney(house, palette);
 
   const front = DEPTH / 2;
   disk(house, palette.trimShade, .151, .035, .025, 1.99, front + .009);
@@ -230,5 +232,5 @@ export function createHouse(parent, clay) {
   disk(house, palette.glass, .100, .023, .025, 1.99, front + .034);
   block(house, palette.trim, [.022, .194, .012], [.025, 1.99, front + .05], .005);
   block(house, palette.trim, [.195, .020, .012], [.025, 1.99, front + .051], .005);
-  return house;
+  return { updateSmoke };
 }

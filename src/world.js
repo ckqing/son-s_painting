@@ -111,7 +111,7 @@ export function createGarden(canvas, onBreeze) {
   addMorningLight(world);
   const clay = clayPalette();
   createPlot(world, clay);
-  createHouse(world, clay);
+  const house = createHouse(world, clay);
   const flowers = ['purple', 'orange'].map((id) => createFlower(id, world, clay));
   const breeze = createBreeze(world);
 
@@ -178,6 +178,7 @@ export function createGarden(canvas, onBreeze) {
       updateCamera();
     }
     for (const flower of flowers) flower.update(dt, time / 1000, reducedMotion.matches);
+    house.updateSmoke(dt, reducedMotion.matches);
     breeze.update(dt);
     if (changed || (moving && time - lastShadow > 44)) {
       renderer.shadowMap.needsUpdate = true;
