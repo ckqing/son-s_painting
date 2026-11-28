@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8ef">
+    <meta name="description" content="在 A01 草地小屋旁，从画纸上长出的两朵小花在上午的阳光里轻轻摇摆。">
+    <link rel="icon" type="image/png" href="/src/assets/icon.png?inline">
+    <title>画里的小花园 · 小小世界</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><span class="icon" data-icon="sprout"></span></span>
+          <div class="brand-name">小小世界<span>TINY WORLDS</span></div>
+        </div>
+        <button class="map-button" type="button" id="open-map" aria-haspopup="dialog">
+          <span class="icon" data-icon="map" aria-hidden="true"></span>地块地图
+        </button>
+      </div>
+    </header>
+
+    <main class="shell garden">
+      <div class="garden-heading">
+        <div>
+          <h1>画里的小花园</h1>
+          <p>画纸上的两朵小花，搬进了阳光里。</p>
+        </div>
+        <div class="weather" aria-label="上午，晴朗">
+          <span class="icon" data-icon="sun" aria-hidden="true"></span>
+          <span>晴朗</span><span class="weather-dot" aria-hidden="true"></span><span>上午</span>
+        </div>
+      </div>
+
+      <section class="stage" id="stage" aria-label="A01 草地小屋的 3D 微缩场景" aria-describedby="gesture-hint">
+        <div class="sky" aria-hidden="true">
+          <div class="cloud cloud-left"><i></i><i></i><i></i><i></i></div>
+          <div class="cloud cloud-right"><i></i><i></i><i></i><i></i></div>
+          <div class="cloud cloud-distant"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <canvas class="scene-canvas" id="scene" aria-hidden="true"></canvas>
+        <p class="scene-message" id="scene-message" role="status" hidden></p>
+
+        <div class="stage-top">
+          <div class="plot-label">
+            <span class="icon" data-icon="pin" aria-hidden="true"></span>
+            <strong>A01</strong><span class="plot-divider" aria-hidden="true"></span><span>草地小屋</span>
+          </div>
+          <div class="view-controls">
+            <button type="button" class="view-button" id="reset-view" title="重置视角" aria-label="重置视角">
+              <span class="icon" data-icon="reset" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="view-button" id="fullscreen" title="全屏" aria-label="全屏" aria-pressed="false">
+              <span class="icon" data-icon="expand" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-bottom">
+          <div class="gesture-hint" id="gesture-hint">
+            <span class="icon" data-icon="gesture" aria-hidden="true"></span>
+            <span>轻轻划过小花，试着吹起一阵风</span>
+          </div>
+          <button class="gust-button" type="button" id="gust">
+            <span class="icon" data-icon="wind" aria-hidden="true"></span><span>吹阵风</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="garden-footer">
+        <div class="flower-key" aria-label="花朵互动">
+          <button class="flower-button" type="button" data-flower="purple" aria-label="吹动紫色小花">
+            <span class="flower-swatch" aria-hidden="true"><span class="icon" data-icon="flower"></span></span>紫色小花
+          </button>
+          <button class="flower-button" type="button" data-flower="orange" aria-label="吹动橙色小花">
+            <span class="flower-swatch" aria-hidden="true"><span class="icon" data-icon="flower"></span></span>橙色小花
+          </button>
+        </div>
+        <span class="orbit-hint"><span class="icon" data-icon="orbit" aria-hidden="true"></span>拖动空地旋转视角</span>
+        <span class="sr-only" id="wind-status" role="status"></span>
+      </div>
+    </main>
+
+    <dialog class="plot-map" id="plot-map" aria-labelledby="map-heading">
+      <div class="map-heading-row">
+        <h2 id="map-heading">地块地图</h2>
+        <form method="dialog">
+          <button class="map-close" type="submit" aria-label="关闭地图">
+            <span class="icon" data-icon="close" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+      <p>1 × 1 的微缩世界</p>
+      <form method="dialog">
+        <button class="map-tile" value="A01" type="submit" aria-current="location">
+          <span class="map-tile-mark" aria-hidden="true"><span class="icon" data-icon="sprout"></span></span>
+          <span class="map-tile-text"><strong>A01</strong><span>草地小屋</span></span>
+          <span class="icon map-check" data-icon="check" aria-hidden="true"></span>
+        </button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
